@@ -1,6 +1,7 @@
 #include <cstddef>
+#include <fstream>
 #include <iostream>
-#include <map>
+#include <new>
 #include <ostream>
 #include <string>
 
@@ -12,19 +13,25 @@ int main() {
   std::getline(std::cin, book);
 
   std::cout << "Input the page you stop" << std::endl;
-  int page;
+  size_t page;
   std::cin >> page;
 
-  // store the book
-  std::map<std::string, int> library;
-  library.insert({book, page});
+  // store the book and page into a file
+  std::ofstream library("library.txt");
+  library << book << "," << page << '\n';
 
   // Playing with pointer for no reason
   int *p{nullptr};
-  p = new int(44);
+  p = new (std::nothrow) int[5]{1, 2, 3, 4, 5};
 
-  delete p;
+  for (int i; i < 5; ++i) {
+    std::cout << p[i] << '\n';
+    std::cout << *(p + 1) << " ";
+  }
+  delete[] p;
   p = nullptr;
+
+  char greeting[]{"Hello"};
 
   return 0;
 }
