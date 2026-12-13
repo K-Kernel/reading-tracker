@@ -7,3 +7,10 @@ I am thinking to start basic, just a data structure to hold book title and the l
 
 ## Sat 12 Dec
 I previously mention that did not need to be persistent but if it's not i can't use it , therefore now I need to make it persistent. My first reason its a database but for a project like this , using a database seems to much work and I jsut want the minimal that work until there is a feature that i want that justify it. So I will just be reading and writign to a file , I like to organise into alphabetic order but because i will not be searching it doesn't matter and even if i was i could just into a map O(n log n) that is fast enoguh.  
+
+## Sun 13 Dec
+Now it writes the input into a file. Now there is two problem:
+ - It overwrites the file everytime i run the script
+ - If I write the same book twice , I will have duplicates
+
+For the first one I think is just one paremeter when i do ofstream , but for the second I am thinking that before adding just scan to see if the book is already there.

@@ -1,5 +1,6 @@
 #include <cstddef>
 #include <fstream>
+#include <ios>
 #include <iostream>
 #include <new>
 #include <ostream>
@@ -17,8 +18,11 @@ int main() {
   std::cin >> page;
 
   // store the book and page into a file
-  std::ofstream library("library.txt");
+  std::ofstream library("library.txt", std::ios_base::app);
   library << book << "," << page << '\n';
+
+  // close the file
+  library.close();
 
   // Playing with pointer for no reason
   int *p{nullptr};
