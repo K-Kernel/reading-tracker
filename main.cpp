@@ -1,10 +1,23 @@
+#include <cctype>
 #include <cstddef>
 #include <fstream>
 #include <ios>
 #include <iostream>
-#include <new>
 #include <ostream>
 #include <string>
+
+bool is_in_library(std::fstream &file, std::string &book) {
+  file.seekg(0);
+  std::string text;
+  while (std::getline(file, text)) {
+    std::string::size_type n = text.find(',');
+    std::string file_record = text.substr(0, n);
+    if (file_record == book) {
+      return true;
+    }
+  }
+  return false;
+}
 
 int main() {
 
@@ -18,24 +31,15 @@ int main() {
   std::cin >> page;
 
   // store the book and page into a file
-  std::ofstream library("library.txt", std::ios_base::app);
-  library << book << "," << page << '\n';
+  std::fstream library("library.txt", std::ios_base::in | std::ios_base::out |
+                                          std::ios_base::app);
+  if (!is_in_library(library, book)) {
+    library << book << "," << page << '\n';
+  } else {
+    std::cout << "You already have put this book in the library";
+  }
 
   // close the file
   library.close();
-
-  // Playing with pointer for no reason
-  int *p{nullptr};
-  p = new (std::nothrow) int[5]{1, 2, 3, 4, 5};
-
-  for (int i; i < 5; ++i) {
-    std::cout << p[i] << '\n';
-    std::cout << *(p + 1) << " ";
-  }
-  delete[] p;
-  p = nullptr;
-
-  char greeting[]{"Hello"};
-
   return 0;
 }
