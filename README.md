@@ -1,16 +1,22 @@
 # reading-tracker
-I program so I can track my reading instead of using my notes
-I have been using notes app from my Iphone to track the books I read , and the page I stay. Most reading apps offer that,but because I read a range of books from different apps it was just easier to have a centralised reading tracker on my phone, also I don't like to create account therefore when i delete the app how the progress goes with it.
+A program so I can track my webnovels instead of using my notes. I have been using notes app, to track the books I read. It works, but it lacks features I would like to add. Using webnovel or reading apps doesn't work as well, because I read from a variety of apps, it's easier to have a centralised reading tracker on my phone.
 
-I am thinking to start basic, just a data structure to hold book title and the last page i stay. Don't need to be persistent yet  ( meaning survive closing the program), I don't need compelte or incomplete status just store and a way to add the book I read
-
+Start with the minimum, write and read from a file.
 
 ## Sat 12 Dec
-I previously mention that did not need to be persistent but if it's not i can't use it , therefore now I need to make it persistent. My first reason its a database but for a project like this , using a database seems to much work and I jsut want the minimal that work until there is a feature that i want that justify it. So I will just be reading and writign to a file , I like to organise into alphabetic order but because i will not be searching it doesn't matter and even if i was i could just into a map O(n log n) that is fast enoguh.  
+My rule for features is "add only what you need" and it needs to be the minimum, simple version possible. For example I like to organise the books into alphabeticorder but I will not be searching so it doesn't matter.  
 
 ## Sun 13 Dec
-Now it writes the input into a file. Now there is two problem:
- - It overwrites the file everytime i run the script
- - If I write the same book twice , I will have duplicates
+Writing into a file is done. Now there is 2 problems:
+[x] It overwrites the file instead of appending
+[x] It allows to write the same book twice
 
-For the first one I think is just one paremeter when i do ofstream , but for the second I am thinking that before adding just scan to see if the book is already there.
+The first is solvable by changin the ofstream to fstream, but I am not sure for the second. I will just create a function that scan the files and found for a match. 
+
+## Wed 16 Dec
+I finished the `in_the_library` function. The name could be improve, but this will do for now. I can start adding the books to it, however there are some inconveniences:
+[ ] Only add one book at time.
+[ ] Comparison break if string are not both lowercase, for example book and Book would count as separate books even though they are the same.
+[ ] Wrong spelled names could still enter the database
+
+Third one needs to be carefull implemented, therefore I will defer it for now. In addition a fucntion that allows me to update the pages and one that display can books I read. Is a display function really needed? For 5 files could be good but after having more 20 it would just be to much to read, so I don't think i need that. I will just add a search function that's probably what i want , just being capable of typing a book and get where i last stop reading.

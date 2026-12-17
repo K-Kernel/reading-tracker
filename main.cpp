@@ -30,6 +30,15 @@ int main() {
   size_t page;
   std::cin >> page;
 
+  // How to add mulitple files at same time
+  // I could use a while loop I think it's the most straight forward way
+  // so I will just keep asking user for a book and a page
+  // but how do they stop?
+  // Should I just make it to click 'q' so if the input is q it quit / break the
+  // loop but there is another problem i need to check to see if they are in the
+  // file I will think after the while loop its done
+  // TODO: Implemenet multiple adding multiple files
+
   // store the book and page into a file
   std::fstream library("library.txt", std::ios_base::in | std::ios_base::out |
                                           std::ios_base::app);
