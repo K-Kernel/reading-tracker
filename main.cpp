@@ -3,7 +3,6 @@
 #include <fstream>
 #include <ios>
 #include <iostream>
-#include <ostream>
 #include <string>
 
 bool is_in_library(std::fstream &file, std::string &book) {
@@ -21,31 +20,28 @@ bool is_in_library(std::fstream &file, std::string &book) {
 
 int main() {
 
-  // get the book
-  std::cout << "Input the title book" << std::endl;
+  std::fstream library("library.txt", std::ios_base::in | std::ios_base::app);
   std::string book;
-  std::getline(std::cin, book);
+  std::string page;
 
-  std::cout << "Input the page you stop" << std::endl;
-  size_t page;
-  std::cin >> page;
+  while (true) {
+    std::cout << ">> Book name: ";
+    std::getline(std::cin, book);
 
-  // How to add mulitple files at same time
-  // I could use a while loop I think it's the most straight forward way
-  // so I will just keep asking user for a book and a page
-  // but how do they stop?
-  // Should I just make it to click 'q' so if the input is q it quit / break the
-  // loop but there is another problem i need to check to see if they are in the
-  // file I will think after the while loop its done
-  // TODO: Implemenet multiple adding multiple files
+    if (book == "q") {
+      break;
+    }
 
-  // store the book and page into a file
-  std::fstream library("library.txt", std::ios_base::in | std::ios_base::out |
-                                          std::ios_base::app);
-  if (!is_in_library(library, book)) {
-    library << book << "," << page << '\n';
-  } else {
-    std::cout << "You already have put this book in the library";
+    std::cout << ">> Page: ";
+    std::getline(std::cin, page);
+
+    std::cout << is_in_library(library, book) << std::endl;
+    if (is_in_library(library, book)) {
+      std::cout << "This books is already inside the library" << '\n';
+    } else {
+      library.clear();
+      library << book << "," << page << '\n';
+    }
   }
 
   // close the file
