@@ -1,24 +1,35 @@
 #include <cctype>
+#include <concepts>
 #include <cstddef>
 #include <fstream>
 #include <ios>
 #include <iostream>
 #include <string>
 
-bool is_in_library(std::fstream &file, std::string &book) {
+std::string search_book(std::fstream &file, std::string &book) {
   file.seekg(0);
   std::string text;
   while (std::getline(file, text)) {
     std::string::size_type n = text.find(',');
     std::string file_record = text.substr(0, n);
     if (file_record == book) {
-      return true;
+      return text;
     }
   }
-  return false;
+  return {};
 }
 
-int main() {
+int main(int argc, char *argv[]) {
+
+  if (argc < 2) {
+    std::cout << "For help use --help ";
+    return 0;
+  }
+
+  if (strcmp(argv[1], "--search") == 0) {
+    std::cout << "Your command was processed";
+    return 0;
+  }
 
   std::fstream library("library.txt", std::ios_base::in | std::ios_base::app);
   std::string book;
@@ -35,12 +46,12 @@ int main() {
     std::cout << ">> Page: ";
     std::getline(std::cin, page);
 
-    std::cout << is_in_library(library, book) << std::endl;
-    if (is_in_library(library, book)) {
-      std::cout << "This books is already inside the library" << '\n';
-    } else {
+    std::string s_result = search_book(library, book);
+    if (s_result.empty()) {
       library.clear();
       library << book << "," << page << '\n';
+    } else {
+      std::cout << s_result << std::endl;
     }
   }
 

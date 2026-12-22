@@ -58,3 +58,7 @@ Actually a easier approach it's to treat everthing as string and then when i nee
 It's working now, unfornetally need to ask AI. The problem was that after scanning the file for find a duplicate book, when it reach the end and it read past the eof byte the file goes to a not good state , and stays there forever unless i clear it. Now that this is solve I can add multiple books. Next is display information in and comparison rosbustenss.
 
 Displaying information invites another question that is should a create a search mode or use the fact that when you type a book and its duplicate I just show the information about it ? I find teh second idea simpler and easier to implement , but it seems to invite some future complications. 
+
+should I add arguments so the code knows wether the user wants to add a book , add multiple books or search for a current book? I like this idea but before this I will create the search function. Just a loop so it's 
+
+I feel like if a create another search function it would just be another `is_in_library ` function with a different name , so I will just use the is_in_library function
