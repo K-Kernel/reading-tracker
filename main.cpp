@@ -1,5 +1,4 @@
 #include <cctype>
-#include <concepts>
 #include <cstddef>
 #include <fstream>
 #include <ios>
@@ -26,36 +25,23 @@ int main(int argc, char *argv[]) {
     return 0;
   }
 
+  // TODO: Be able to pass the name of the book as a parameter
   if (strcmp(argv[1], "--search") == 0) {
-    std::cout << "Your command was processed";
+    std::fstream library("library.txt", std::ios_base::in | std::ios_base::app);
+    std::string book;
+
+    std::cout << ">> Book name: ";
+    std::getline(std::cin, book);
+    std::string s_result = !search_book(library, book).empty()
+                               ? search_book(library, book)
+                               : "Book not found";
+    std::cout << "\033[31m Title: \033[0m";
+    std::cout << s_result << '\n';
+
+    library.close();
     return 0;
   }
 
-  std::fstream library("library.txt", std::ios_base::in | std::ios_base::app);
-  std::string book;
-  std::string page;
-
-  while (true) {
-    std::cout << ">> Book name: ";
-    std::getline(std::cin, book);
-
-    if (book == "q") {
-      break;
-    }
-
-    std::cout << ">> Page: ";
-    std::getline(std::cin, page);
-
-    std::string s_result = search_book(library, book);
-    if (s_result.empty()) {
-      library.clear();
-      library << book << "," << page << '\n';
-    } else {
-      std::cout << s_result << std::endl;
-    }
-  }
-
   // close the file
-  library.close();
   return 0;
 }
